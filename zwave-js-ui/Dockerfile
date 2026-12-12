@@ -17,7 +17,7 @@ RUN \
         eudev=3.2.14-r6 \
         libusb=1.0.30-r0 \
         nginx=1.30.9-r0 \
-        nodejs=24.22.3-r0 \
+        nodejs=24.24.0-r0 \
         npm=11.12.1-r0 \
     \
     && npm install \
