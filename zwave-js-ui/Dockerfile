@@ -14,11 +14,11 @@ ENV \
 ARG ZWAVE_JS_UI_VERSION="11.29.0"
 RUN \
     apk add --no-cache \
-        eudev=3.2.14-r6 \
+        eudev=3.2.15-r1 \
         libusb=1.0.30-r0 \
         nginx=1.30.9-r0 \
-        nodejs=24.24.0-r0 \
-        npm=11.12.1-r0 \
+        nodejs=26.15.1-r0 \
+        npm=12.2.3-r0 \
     \
     && npm install \
         --no-audit \
