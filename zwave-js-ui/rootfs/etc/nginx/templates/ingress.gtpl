@@ -3,6 +3,10 @@ server {
 
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
+
+    # Home Assistant compresses for the browser, and would unpack this first.
+    gzip off;
+
     proxy_set_header X-External-Path {{ .entry }};
 
     location / {
