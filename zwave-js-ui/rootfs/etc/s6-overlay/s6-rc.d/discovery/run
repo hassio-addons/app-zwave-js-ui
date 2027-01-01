@@ -6,7 +6,8 @@
 # ==============================================================================
 declare payload
 
-# Wait for Z-Wave JS UI to be available
+# Wait for Z-Wave JS UI to be available, which it isn't without a Z-Wave stick.
+# This is a longrun, as S6 can't stop the app while it waits for a oneshot.
 bashio::net.wait_for 3000 localhost 1800
 
 # Wait some more
@@ -24,3 +25,6 @@ if bashio::discovery "zwave_js" "${payload}" > /dev/null; then
 else
     bashio::log.error "Discovery message to Home Assistant failed!"
 fi
+
+# All done, but S6 starts a longrun again if it ends
+exec s6-pause
