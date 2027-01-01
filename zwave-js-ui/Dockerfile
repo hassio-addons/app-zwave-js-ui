@@ -10,8 +10,17 @@ ENV \
     S6_KILL_GRACETIME=3000 \
     S6_SERVICES_GRACETIME=25000
 
+# Copy Z-Wave JS UI package.json, with its lock file
+COPY package.json package-lock.json /opt/
+
 # Setup base
-ARG ZWAVE_JS_UI_VERSION="11.29.0"
+#
+# The lock file decides what gets installed, and "npm audit signatures" fails
+# the build when a registry signature or attestation does not check out. Install
+# scripts have to be listed in "allowScripts" in package.json.
+#
+# The serial port module comes with a binary for musl, so nothing is compiled
+# here. Loading it is what makes the build fail if that binary ever goes missing.
 RUN \
     apk add --no-cache \
         eudev=3.2.15-r1 \
@@ -20,13 +29,15 @@ RUN \
         nodejs=26.15.1-r0 \
         npm=12.2.3-r0 \
     \
-    && npm install \
+    && npm ci \
         --no-audit \
         --no-fund \
         --no-update-notifier \
         --omit=dev \
         --prefix /opt \
-        "zwave-js-ui@${ZWAVE_JS_UI_VERSION}" \
+        --strict-allow-scripts \
+    && npm audit signatures --prefix /opt \
+    && node -e "require('/opt/node_modules/@serialport/bindings-cpp')" \
     \
     && npm cache clean --force \
     && rm -f -r \

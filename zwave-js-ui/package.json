@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "name": "app-zwave-js-ui",
+  "description": "Fully configurable Z-Wave JS gateway and control panel",
+  "homepage": "https://frenck.dev/home-assistant-apps",
+  "repository": "https://github.com/hassio-addons/app-zwave-js-ui",
+  "license": "MIT",
+  "dependencies": {
+    "zwave-js-ui": "11.29.0"
+  },
+  "allowScripts": {
+    "@serialport/bindings-cpp": false
+  }
+}
