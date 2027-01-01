@@ -3,6 +3,10 @@
   "extends": ["helpers:pinGitHubActionDigests"],
   "rebaseWhen": "behind-base-branch",
   "dependencyDashboard": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
   "labels": ["dependencies", "no-stale"],
   "commitMessagePrefix": "⬆️",
   "commitMessageTopic": "{{depName}}",
@@ -33,15 +37,6 @@
       "datasourceTemplate": "custom.alpine",
       "depNameTemplate": "alpine_3_25/{{package}}",
       "extractVersionTemplate": "^{{{package}}}-(?<version>\\d.*)\\.apk$"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["//Dockerfile$/"],
-      "matchStrings": [
-        "ARG ZWAVE_JS_UI_VERSION=[\"']?(?<currentValue>.+?)[\"']?\\s+"
-      ],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "zwave-js/zwave-js-ui"
     }
   ],
   "packageRules": [
@@ -68,8 +63,8 @@
       "automerge": true
     },
     {
-      "matchDatasources": ["github-releases"],
-      "matchDepNames": ["zwave-js/zwave-js-ui"],
+      "matchDatasources": ["npm"],
+      "matchDepNames": ["zwave-js-ui"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
     }
